@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Romuald Nicolas · photographe d’architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Figtree:wght@400;500&family=Barlow+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5e5;--ink:#1c1e20;--mute:#5d6358;--line:#e0d9c0;--accent:#2b4a6f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191b;--ink:#e6e7e4;--mute:#8d949a;--line:#33373a;--accent:#8fb0d6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191b;--ink:#e6e7e4;--mute:#8d949a;--line:#33373a;--accent:#8fb0d6;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:400;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header.fixe{position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+header{background:transparent;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between;padding:28px clamp(20px,4vw,56px)}
+header.fixe .logo,header.fixe nav{position:relative}
+header.fixe .logo::before,header.fixe nav::before{content:"";position:absolute;inset:-20px -60px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent),linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 20px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent),linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-composite:intersect}
+.logo{font:500 1.65rem/1.2 'Barlow Condensed',system-ui,sans-serif;letter-spacing:-.015em;text-decoration:none}
+.logo b{font-weight:300;font-size:.72em}
+nav{display:flex;gap:32px}
+nav a{position:relative;font:300 1.25rem/1.2 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;color:var(--mute);padding-bottom:3px;border-bottom:1px solid transparent}
+nav a+a::before{content:"·";position:absolute;left:-19px;top:0;color:var(--mute);pointer-events:none}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);border-color:var(--ink)}
+main{padding:0 clamp(20px,4vw,56px) 80px}
+.wall{display:flex;align-items:flex-start;gap:20px;padding-inline:calc((100% - 40px)/16)}
+.wall .col{flex:1 1 0;min-width:0}
+@media (max-width:900px){.wall{padding-inline:calc((100% - 20px)/12)}}
+html,body{overflow-x:clip}
+@media (max-width:560px){.wall{padding-inline:0}
+header{padding:18px 20px 14px;gap:6px 24px}
+.logo{font-size:1.4rem}
+nav{gap:28px}nav a{font-size:1.15rem;padding:8px 0 4px}
+nav a+a::before{left:-17px;top:8px}
+.text a{display:inline-block;padding:6px 0}}
+.tile{display:block;margin:0 0 28px;text-decoration:none}
+.tile img{display:block;width:100%;height:auto;transition:opacity .2s}
+.tile:hover img{opacity:.86}
+.tile span{display:flex;justify-content:flex-start;align-items:baseline;gap:0;padding-top:8px;font:300 1.05rem 'Barlow Condensed',system-ui,sans-serif;color:var(--mute)}
+.tile span em{font:500 1.05rem 'Barlow Condensed',system-ui,sans-serif;font-style:normal;color:var(--ink)}
+.tile span em.s::after{display:none}
+.tile span em::after{content:"";display:inline-block;width:1px;height:.8em;margin:0 8px;background:var(--mute);vertical-align:baseline}
+h1{font:500 clamp(2.42rem,5.5vw,3.96rem)/1.05 'Barlow Condensed',system-ui,sans-serif;letter-spacing:-.025em;margin:8px 0 10px}
+.meta{color:var(--mute);margin:0 0 28px;font-size:1.05rem}
+.meta b{color:var(--ink);font-weight:400}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.rail img{height:min(68vh,640px);width:auto;max-width:none;flex:none;scroll-snap-align:start;display:block}
+.ctrl{display:flex;align-items:center;gap:20px;margin:16px 0 40px}
+.ctrl button{font:inherit;font-size:1.3rem;line-height:1;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--ink);padding:0 3px 3px;cursor:pointer}
+.ctrl button:hover{opacity:.6}
+.cnt{font:400 1.1rem 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.08em;color:var(--mute);min-width:5.5ch;text-align:center}
+.back{display:inline-block;margin-bottom:24px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.text{max-width:62ch;font-size:1.12rem}
+.ap{font-family:'Figtree',system-ui,sans-serif}
+.text.ap{font-size:1.02rem}
+.clients.ap ul{font-size:.92rem}
+.text p{margin:0 0 1em}
+.portrait{display:block;width:min(267px,100%);height:auto;margin:6px 0 28px}
+.clients{margin-top:48px}
+.clients h2{font:500 1.43rem/1.2 'Barlow Condensed',system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 16px}
+.clients ul{list-style:none;padding:0;margin:0;font-size:1rem;line-height:1.7}
+.clients li{display:inline}
+.clients li+li::before{content:"·";margin:0 .6em;color:var(--mute)}
+footer{padding:0 clamp(20px,4vw,56px) 40px;font-size:.85rem;color:var(--mute)}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{color:var(--ink);border-color:var(--ink)}
+.legal h2{font:500 1.3rem/1.2 'Barlow Condensed',system-ui,sans-serif;margin:34px 0 8px;color:var(--ink)}
+.legal p{margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#accueil">Romuald Nicolas · <b>photographe d’architecture</b></a>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil" data-r="accueil">Accueil</a>
+    <a href="#a-propos" data-r="a-propos">À propos</a>
+    <a href="#contact" data-r="contact">Contact</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>© 2026 Romuald Nicolas Photographie · <a href="#mentions-legales">Mentions légales</a></footer>
+<script>
+/* ===== VOS PROJETS : une photo par projet pour l’instant (champ an vide = année à renseigner) ===== */
+let PROJETS=[];
+const app=document.getElementById('app');
+function nbCols(){const w=window.innerWidth;return w<=560?1:w<=900?2:3}
+let colsActuelles=0;
+function accueil(){
+  const n=colsActuelles=nbCols(),cols=Array.from({length:n},()=>({h:0,html:''}));
+  PROJETS.forEach(p=>{const c=p.cover||p.images[0];
+    const k=cols.reduce((m,x,i)=>x.h<cols[m].h?i:m,0);
+    cols[k].html+=`<a class="tile" href="#${p.id}"><img src="${c.src}" width="${c.w}" height="${c.h}" alt="${p.nom}, ${p.archi}" loading="lazy"><span>${p.an?`<em>${p.archi}</em>${p.an}`:`<em class="s">${p.archi}</em>`}</span></a>`;
+    cols[k].h+=c.h/c.w+0.12});
+  app.innerHTML='<div class="wall">'+cols.map(x=>`<div class="col">${x.html}</div>`).join('')+'</div>';
+}
+window.addEventListener('resize',()=>{if(app.querySelector('.wall')&&nbCols()!==colsActuelles)accueil()});
+function projet(p){
+  app.innerHTML=`<a class="back" href="#accueil">Retour aux projets</a><h1>${p.nom}</h1>
+  <p class="meta">${p.role||'Architecte'} : <b>${p.archi}</b>${(p.plus||[]).map(([k,v])=>` &nbsp;&nbsp; ${k} : <b>${v}</b>`).join('')}${p.ville?` &nbsp;&nbsp; Ville : <b>${p.ville}</b>`:''} &nbsp;&nbsp; Année : <b>${p.an}</b></p>
+  <div class="rail" id="rail" tabindex="0" aria-label="Photos du projet">${p.images.map((im,k)=>`<img src="${im.src}"${im.w&&im.h?` width="${im.w}" height="${im.h}"`:''} alt="${p.nom}, photo ${k+1}"${k?' loading="lazy"':''}>`).join('')}</div>
+  ${p.images.length>1?'<div class="ctrl"><button id="prev" aria-label="Photo précédente">←</button><span class="cnt" id="cnt" aria-live="polite"></span><button id="next" aria-label="Photo suivante">→</button></div>':''}`;
+  const rail=document.getElementById('rail'),imgs=[...rail.children],n=imgs.length;
+  const pos=k=>imgs[k].getBoundingClientRect().left-rail.getBoundingClientRect().left;
+  const cur=()=>{const k=imgs.findIndex((im,i)=>pos(i)+im.width*.5>0);return k<0?n-1:k};
+  const aller=d=>{const c=cur();let k=d>0?c+1:(pos(c)<-2?c:c-1);k=Math.max(0,Math.min(n-1,k));rail.scrollBy({left:pos(k),behavior:'smooth'})};
+  const cnt=document.getElementById('cnt'),maj=()=>{if(cnt)cnt.textContent=String(cur()+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')};
+  rail.addEventListener('scroll',maj,{passive:true});maj();
+  const pv=document.getElementById('prev');if(pv)pv.onclick=()=>aller(-1);
+  const nx=document.getElementById('next');if(nx)nx.onclick=()=>aller(1);
+  rail.onkeydown=e=>{if(e.key==='ArrowRight'){aller(1);e.preventDefault()}if(e.key==='ArrowLeft'){aller(-1);e.preventDefault()}};
+}
+function aPropos(){
+  app.innerHTML=`<h1>À propos</h1><img class="portrait" src="data:image/jpeg;base64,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" width="267" height="267" alt="Portrait du photographe"><div class="text ap"><p>Je suis photographe spécialisé dans l’architecture et le paysage. J’accompagne les architectes, maîtres d’ouvrage et entreprises de construction dans la mise en valeur de leurs projets.</p><p>En jouant avec la lumière, les lignes et les espaces, mon travail s’attache à tisser l’histoire du projet et à raconter ses interactions avec son environnement.</p><p>Basé à Lyon, j’interviens sur toute la France.</p><section class="clients ap"><h2>Clients</h2><ul><li>Patriarche Architecture</li><li>Soho Architecture</li><li>Soho Auvergne</li><li>Sud Architectes</li><li>Emmanuelle Andreani Architectes</li><li>Kayak Architecture</li><li>William Teissier Architectes</li><li>Redraw</li><li>Espaces Ferroviaires</li><li>ARS Architectes Urbanistes</li><li>Lamotte</li><li>Au Bercail</li><li>Ateliers 4 plus</li><li>BOM Architecture</li><li>Storm Babet…</li></ul></section></div>`;
+}
+function contact(){
+  app.innerHTML=`<h1>Contact</h1><div class="text"><p><a href="tel:+33652100278">06 52 10 02 78</a><br><a href="mailto:romualdnicolasphoto@gmail.com">romualdnicolasphoto@gmail.com</a><br><a href="https://www.linkedin.com/in/romuald-nicolas-149a62a3/" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://www.instagram.com/romuald_nicolas_photographie/" target="_blank" rel="noopener">Instagram</a></p></div>`;
+}
+function mentions(){
+  app.innerHTML=`<h1>Mentions légales</h1><div class="text legal">
+<h2>Éditeur du site</h2>
+<p>Romuald Nicolas Photographie<br>SIRET : 909 696 916 00032<br>151C rue Francis de Pressensé, 69100 Villeurbanne, France<br>Téléphone : <a href="tel:+33652100278">06 52 10 02 78</a><br>Courriel : <a href="mailto:romualdnicolasphoto@gmail.com">romualdnicolasphoto@gmail.com</a></p>
+<p>Directeur de la publication : Romuald Nicolas.</p>
+<h2>Hébergement</h2>
+<p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les photographies et les textes de ce site sont l’œuvre de Romuald Nicolas et sont protégés par le code de la propriété intellectuelle. Toute reproduction, représentation, modification, publication ou adaptation, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>
+<p>Les bâtiments et ouvrages photographiés sont l’œuvre de leurs architectes respectifs, dont le nom est indiqué sur chaque projet.</p>
+<h2>Données personnelles</h2>
+<p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Il ne comporte pas de formulaire de contact. Les polices de caractères sont chargées depuis le service Google Fonts, ce qui entraîne la transmission de l’adresse IP du visiteur à Google.</p>
+<p>Les données que vous communiquez par courriel ou par téléphone ne servent qu’à répondre à votre demande. Conformément au règlement général sur la protection des données, vous disposez d’un droit d’accès, de rectification et d’effacement, que vous pouvez exercer en écrivant à l’adresse ci-dessus. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr).</p>
+<h2>Responsabilité</h2>
+<p>Les liens vers des sites tiers (LinkedIn, Instagram) sont fournis à titre d’information ; l’éditeur n’est pas responsable de leur contenu.</p>
+</div>`;
+}
+function route(){
+  const h=location.hash.slice(1)||'accueil',p=PROJETS.find(x=>x.id===h);
+  if(p)projet(p);else if(h==='a-propos')aPropos();else if(h==='contact')contact();else if(h==='mentions-legales')mentions();else accueil();
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===(h==='a-propos'||h==='contact'?h:h==='mentions-legales'?'':'accueil')));
+  document.querySelectorAll('nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+  document.querySelector('header').classList.toggle('fixe',!(p||h==='a-propos'||h==='contact'||h==='mentions-legales'));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+/* Dimensions facultatives : une image peut s'écrire "photos/x/01.jpg" ou {src,w,h}. Si w/h manquent, elles sont lues sur l'image. */
+const norm=im=>typeof im==='string'?{src:im}:im;
+const mesure=im=>new Promise(r=>{if(im.w&&im.h)return r();const i=new Image();i.onload=()=>{im.w=i.naturalWidth;im.h=i.naturalHeight;r()};i.onerror=()=>{im.w=3;im.h=2;r()};i.src=im.src});
+function preparer(d){d.forEach(p=>{p.images=(p.images||[]).map(norm);p.cover=p.cover?norm(p.cover):p.images[0]});
+  return Promise.all(d.map(p=>mesure(p.cover))).then(()=>d)}
+fetch('projets.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(preparer).then(d=>{PROJETS=d}).catch(()=>{}).finally(route);
+</script>
+</body>
+</html>
