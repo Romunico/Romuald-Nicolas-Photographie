@@ -1,0 +1,58 @@
+SITE ROMUALD NICOLAS PHOTOGRAPHIE - MISE EN LIGNE
+=================================================
+
+Contenu du dossier
+- index.html : le site (mise en page, textes A propos, Contact, mentions legales)
+- projets.json : la liste des projets (nom, architecte, annee, ville, photos)
+- photos/ : un sous-dossier par projet (couverture.jpg + 01.jpg, 02.jpg...)
+- .nojekyll et .pages.yml : fichiers techniques, a laisser
+
+OPTION A - GITHUB PAGES (gratuit, la plus simple)
+1. Creer un compte sur github.com.
+2. "New repository" : nom au choix (ex. site-photo), visibilite Public, cocher "Add a README".
+3. Dans le depot : Add file > Upload files. Glisser index.html, projets.json,
+   .nojekyll, .pages.yml, puis AJOUTER LES PHOTOS PAR LOTS : GitHub accepte
+   environ 100 fichiers par envoi, donc envoyer quelques sous-dossiers de photos/
+   a la fois (le dossier photos doit s'appeler exactement "photos"). Cliquer
+   "Commit changes" apres chaque lot.
+4. Settings > Pages > Source : "Deploy from a branch", branche main, dossier /(root). Enregistrer.
+5. Apres ~1 minute, le site est en ligne a l'adresse indiquee en haut de la page Pages.
+
+OPTION B - CLOUDFLARE PAGES (glisser-deposer, sans GitHub)
+1. Compte gratuit sur cloudflare.com > Workers & Pages > Create > Pages > Upload assets.
+2. Glisser le dossier complet, valider.
+
+NOM DE DOMAINE
+- Ajouter le domaine dans Settings > Pages > Custom domain (GitHub) ou dans l'onglet
+  Custom domains (Cloudflare), puis recopier les enregistrements DNS indiques
+  dans l'espace Domaines de Wix. Ne pas resilier Wix avant que tout fonctionne.
+
+MODIFIER LE SITE ENSUITE
+- Texte d'un projet (nom, architecte, annee, ville) : ouvrir projets.json dans GitHub,
+  icone crayon, modifier, "Commit changes". Attention aux guillemets et virgules.
+- Ou via Pages CMS (app.pagescms.org) : se connecter avec GitHub, choisir le depot.
+  Le fichier .pages.yml decrit les champs modifiables. Il n'a pas pu etre teste ici :
+  s'il ne s'affiche pas correctement, envoyer une capture a Claude pour l'ajuster.
+- Ajouter un NOUVEAU projet (sans rien calculer) :
+  1. Mettre les photos (1800 px de large environ, JPEG) dans photos/<nom-du-projet>/
+     (01.jpg, 02.jpg...). Une couverture dediee couverture.jpg est facultative.
+  2. Dans projets.json, ajouter une entree minimale (les dimensions sont lues
+     automatiquement par le site) :
+     {"id": "nom-du-projet", "nom": "Nom", "archi": "Architecte", "an": "2027", "ville": "Ville",
+      "images": ["photos/nom-du-projet/01.jpg", "photos/nom-du-projet/02.jpg"]}
+     La premiere photo sert de couverture. Champs facultatifs : "role" (remplace
+     "Architecte"), "plus" (lignes supplementaires), "cover" (autre image de couverture).
+  3. L'ordre des projets sur l'accueil suit l'ordre du fichier.
+- Le plus sur reste d'envoyer le ZIP du projet a Claude, qui prepare tout.
+
+REFERENCEMENT (SEO)
+- Domaine deja renseigne dans robots.txt et sitemap.xml : romualdnicolas.com
+  (partout, y compris https://). Modifiable directement dans GitHub (icone crayon).
+- Google Search Console (search.google.com/search-console) :
+  1. "Ajouter une propriete" > "Domaine" > saisir votre domaine.
+  2. Valider la propriete (enregistrement DNS TXT a ajouter dans l'espace Domaines de Wix).
+  3. Menu "Sitemaps" > saisir sitemap.xml > Envoyer.
+  4. Menu "Inspection de l'URL" > saisir l'adresse de l'accueil > "Demander une indexation".
+  5. Verifier ensuite la page "Pages" (indexation) une a deux semaines plus tard.
+- Limite connue : les projets sont affiches dans une seule page (adresses avec #), donc
+  Google ne les voit pas comme des pages separees.
