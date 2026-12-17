@@ -140,7 +140,7 @@ function mentions(){
 <p>Les photographies et les textes de ce site sont l’œuvre de Romuald Nicolas et sont protégés par le code de la propriété intellectuelle. Toute reproduction, représentation, modification, publication ou adaptation, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>
 <p>Les bâtiments et ouvrages photographiés sont l’œuvre de leurs architectes respectifs, dont le nom est indiqué sur chaque projet.</p>
 <h2>Données personnelles</h2>
-<p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Il ne comporte pas de formulaire de contact. Les polices de caractères sont chargées depuis le service Google Fonts, ce qui entraîne la transmission de l’adresse IP du visiteur à Google.</p>
+<p>Ce site ne dépose aucun cookie. Il utilise Cloudflare Web Analytics, un outil de mesure d’audience qui n’utilise ni cookie ni stockage dans le navigateur et ne permet pas de suivre individuellement les visiteurs ; il fournit des statistiques agrégées de fréquentation (pages vues, pays, appareils, provenance). Il ne comporte pas de formulaire de contact. Les polices de caractères sont chargées depuis le service Google Fonts, ce qui entraîne la transmission de l’adresse IP du visiteur à Google.</p>
 <p>Les données que vous communiquez par courriel ou par téléphone ne servent qu’à répondre à votre demande. Conformément au règlement général sur la protection des données, vous disposez d’un droit d’accès, de rectification et d’effacement, que vous pouvez exercer en écrivant à l’adresse ci-dessus. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr).</p>
 <h2>Responsabilité</h2>
 <p>Les liens vers des sites tiers (LinkedIn, Instagram) sont fournis à titre d’information ; l’éditeur n’est pas responsable de leur contenu.</p>
@@ -162,5 +162,6 @@ function preparer(d){d.forEach(p=>{p.images=(p.images||[]).map(norm);p.cover=p.c
   return Promise.all(d.map(p=>mesure(p.cover))).then(()=>d)}
 fetch('projets.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(preparer).then(d=>{PROJETS=d}).catch(()=>{}).finally(route);
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a128d98c66b84013b73c5686dd4a46d4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
